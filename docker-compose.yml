@@ -1,10 +1,11 @@
-version: "3.7"
 services:
-  test37:
+  test310:
     build:
       context: .
       dockerfile: test.dockerfile
-  test38:
+  test315:
     build:
       context: .
-      dockerfile: test38.dockerfile
+      dockerfile: test.dockerfile
+      args:
+        PYTHON_VERSION: "3.15"
