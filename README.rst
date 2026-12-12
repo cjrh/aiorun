@@ -50,8 +50,14 @@ Here's the big idea (how you use it):
 
 This package provides a ``run()`` function as the starting point
 of your ``asyncio``-based application. The ``run()`` function will
-run forever. If you want to shut down when ``main()`` completes, just
-call ``loop.stop()`` inside it: that will initiate shutdown.
+run forever. To shut down after ``main()`` completes normally, call
+``loop.stop()`` after the application work succeeds.
+
+Do not call ``loop.stop()`` in a ``finally`` block. When a signal such as
+``CTRL-C`` starts shutdown, aiorun cancels pending tasks and runs their
+cleanup with ``run_until_complete()``. Stopping the loop again during
+that cleanup can raise ``RuntimeError: Event loop stopped before Future
+completed.`` Leave the loop running so cleanup can finish.
 
 .. warning::
 
