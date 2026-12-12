@@ -34,6 +34,8 @@
 🏃 aiorun
 ======================
 
+Requires Python 3.10 or later.
+
 Here's the big idea (how you use it):
 
 .. code-block:: python

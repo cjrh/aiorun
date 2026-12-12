@@ -2,6 +2,7 @@ import sys
 import asyncio
 import os
 import time
+from asyncio import all_tasks
 from signal import SIGINT, SIGTERM
 from concurrent.futures import ThreadPoolExecutor
 from typing import List
@@ -13,12 +14,6 @@ import pytest
 import multiprocessing as mp
 from contextlib import contextmanager
 
-
-# asyncio.Task.all_tasks is deprecated in favour of asyncio.all_tasks in Py3.7
-try:
-    from asyncio import all_tasks
-except ImportError:  # pragma: no cover
-    all_tasks = asyncio.Task.all_tasks
 
 if sys.platform == "win32":  # pragma: no cover
     pytest.skip("Windows doesn't use POSIX signals", allow_module_level=True)
@@ -51,8 +46,7 @@ def mpproc():
             if p.exitcode != expected_exit_code:
                 raise ValueError("Process exitcode was %s" % p.exitcode)
 
-            if sys.version_info >= (3, 7):
-                p.close()
+            p.close()
 
     return run_proc
 
