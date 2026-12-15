@@ -32,3 +32,7 @@ dev = [
 
 [project.urls]
 Home = "https://github.com/cjrh/aiorun"
+
+[tool.ruff]
+extend-exclude = ["examples"]
+line-length = 127
